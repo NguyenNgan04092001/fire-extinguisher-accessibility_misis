@@ -1,0 +1,25 @@
+name: Build LaTeX article
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: wtfjoke/setup-tectonic@v4
+        with:
+          tectonic-version: "0.17.0"
+      - name: Build article
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build
+          tectonic -o build article.tex
+      - uses: actions/upload-artifact@v7
+        with:
+          name: article
+          path: build/article.pdf
+          archive: false
